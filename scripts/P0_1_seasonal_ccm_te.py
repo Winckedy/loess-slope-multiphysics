@@ -16,14 +16,12 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, "src"))
 import ccm, transfer_entropy as temod  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "P0_1_CCM_TE")
 SITES = ["Xiji", "Qingyang", "Tianshui"]
 SEGMENTS = {"Xiji": None, "Qingyang": ("2023-12-07", "2025-10-27"),
             "Tianshui": ("2025-04-18", "2025-10-27")}
-
 
 def load_site(s):
     d = pd.read_csv(os.path.join(ROOT, "results", f"daily_{s}.csv"),
@@ -34,7 +32,6 @@ def load_site(s):
     d["dtilt"] = d["tiltx"].pow(2).add(d["tilty"].pow(2)).pow(0.5).diff()
     d["doy"] = d["date"].dt.dayofyear
     return d.dropna(subset=["rain", "dtilt"]).reset_index(drop=True)
-
 
 def deseasonalise(d, col):
     """S(t) = a sin(2 pi doy/365.25) + b cos(2 pi doy/365.25); return residual."""
@@ -47,7 +44,6 @@ def deseasonalise(d, col):
     # variance explained by the seasonal model
     r2 = 1 - resid.var() / d[col].values.var()
     return pd.Series(resid), pd.Series(fit), float(r2)
-
 
 rows_ccm, rows_te, rows_shift = [], [], []
 

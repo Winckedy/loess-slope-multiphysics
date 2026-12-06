@@ -23,20 +23,15 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
-import sys as _sys, os as _os
-_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
 
-import common as C  # noqa: E402
+from loess_multiphysics import common as C  # noqa: E402
 
 RNG = np.random.default_rng(42)
-
 
 def month_wet_mask(d):
     """Months with climatological rainfall above the monthly mean = wet season."""
     mon = d.groupby(d.index.month)["rain"].mean()
     return mon >= mon.mean()
-
 
 def metrics(y_true, y_alert):
     tp = int(((y_true == 1) & (y_alert == 1)).sum())
@@ -50,7 +45,6 @@ def metrics(y_true, y_alert):
     return dict(alerts=tp + fp, tp=tp, fp=fp, tn=tn, fn=fn,
                 precision=round(prec, 3), recall=round(rec, 3),
                 false_alarm_rate=round(fpr, 3), miss_rate=round(miss, 3))
-
 
 panels = C.load_panels()
 wet_months = {s: month_wet_mask(panels[s]) for s in C.SITES}

@@ -25,14 +25,12 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 import ccm  # noqa: E402
 import transfer_entropy as temod  # noqa: E402
 
 BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "FrenchLandslides")
 SITES = {"Sechilienne": "sechilienne", "Viella": "viella", "Villerville": "villerville"}
 RNG = np.random.default_rng(42)
-
 
 def load_site(key):
     import glob, os
@@ -47,11 +45,9 @@ def load_site(key):
     rain = hm["R_1"]
     return v, rain
 
-
 def month_wet(daily):
     mon = daily.groupby(daily.index.month)["rain"].mean()
     return mon >= mon.mean()
-
 
 def event_table(v, rain):
     wet = (rain >= 1.0).values
@@ -81,7 +77,6 @@ def event_table(v, rain):
                          doy=int(idx[s].dayofyear)))
     return pd.DataFrame(rows)
 
-
 def metrics(y, a):
     tp = int(((y == 1) & (a == 1)).sum()); fp = int(((y == 0) & (a == 1)).sum())
     tn = int(((y == 0) & (a == 0)).sum()); fn = int(((y == 1) & (a == 0)).sum())
@@ -89,7 +84,6 @@ def metrics(y, a):
                 recall=round(tp / (tp + fn), 3) if tp + fn else None,
                 false_alarm_rate=round(fp / (fp + tn), 3) if fp + tn else None,
                 miss_rate=round(fn / (tp + fn), 3) if tp + fn else None)
-
 
 out = {}
 for site, key in SITES.items():

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated manuscript and the dataset."
+title: loess-slope-multiphysics
+authors:
+  - family-names: Chen
+    given-names: Shuyang
+  - family-names: Yu
+    given-names: Qinghan
+  - family-names: Que
+    given-names: Yun
+  - family-names: Jiang
+    given-names: Zhenliang
+version: 1.0.0
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/winckedy/loess-slope-multiphysics"

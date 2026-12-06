@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loess-multiphysics"
+version = "1.0.0"
+description = "Reproducible analysis code: delayed, seasonal and state-dependent rainfall-deformation coupling on three instrumented loess slopes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+  "numpy", "pandas", "scipy", "scikit-learn", "matplotlib",
+  "ruptures", "shap", "xgboost", "openpyxl",
+]
+
+[tool.setuptools]
+packages = ["loess_multiphysics"]

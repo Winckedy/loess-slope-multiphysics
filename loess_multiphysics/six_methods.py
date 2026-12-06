@@ -35,7 +35,7 @@ import shap
 import xgboost as xgb
 import ruptures as rpt
 
-import common as C   # noqa: E402  (same directory)
+from loess_multiphysics import common as C   # noqa: E402  (same directory)
 
 RNG = np.random.default_rng(42)
 OUT_JSON = os.path.join(C.LO, "loess_six_methods.json")

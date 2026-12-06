@@ -11,7 +11,6 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, "src"))
 import transfer_entropy as temod  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "P0_2_Multiple_Testing")
@@ -43,7 +42,6 @@ for s in SITES:
 
 df = pd.DataFrame(rows)
 
-
 def bh(p):
     p = np.asarray(p, float)
     n = len(p)
@@ -53,7 +51,6 @@ def bh(p):
     out = np.empty(n)
     out[o] = np.minimum(q, 1)
     return out
-
 
 df["p_bh_within_family"] = bh(df["p_raw"].values)
 df["significant_bh_family"] = df["p_bh_within_family"] < 0.05

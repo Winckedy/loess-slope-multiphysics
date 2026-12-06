@@ -59,7 +59,6 @@ for s in SITES:
 df = pd.DataFrame(rows)
 df.to_csv(os.path.join(OUT, "all_hypothesis_tests.csv"), index=False)
 
-
 def bh(p):
     p = np.asarray(p, float)
     n = len(p)
@@ -69,7 +68,6 @@ def bh(p):
     out = np.empty(n)
     out[o] = np.minimum(q, 1)
     return out
-
 
 df["p_bh_within_family"] = df.groupby("test_family")["p_raw"].transform(
     lambda x: bh(x.values))

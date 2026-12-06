@@ -14,7 +14,6 @@ import pandas as pd
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BETAS = [1, 2, 4, 6, 8, 12]
 
-
 def tom_matrix(adj):
     n = len(adj)
     tom = np.zeros((n, n))
@@ -28,7 +27,6 @@ def tom_matrix(adj):
                 min(adj[i].sum(), adj[j].sum()) + 1.0 - adj[i, j])
     return tom
 
-
 def modules_from_tom(tom, sensors):
     """5-6 nodes: cut the 1-TOM hierarchical tree at depth 2 (sane for tiny n)."""
     from scipy.cluster.hierarchy import linkage, fcluster
@@ -38,7 +36,6 @@ def modules_from_tom(tom, sensors):
     dist = np.clip((dist + dist.T) / 2.0, 0, None)
     link = linkage(squareform(dist, checks=False), method="average")
     return fcluster(link, t=2, criterion="maxclust")
-
 
 def module_rain_corr(members, sensors, corr):
     """Eigengene (PC1) of the deformation (tilt) module vs rain."""
@@ -54,7 +51,6 @@ def module_rain_corr(members, sensors, corr):
     rain_idx = [i for i, s in enumerate(sensors) if s == "rain"][0]
     return float(eg @ corr[rain_idx, tilt_idx])
 
-
 def modularity_proxy(adj, members):
     """Mean within-module adjacency minus mean between-module adjacency."""
     n = len(adj)
@@ -63,7 +59,6 @@ def modularity_proxy(adj, members):
         for j in range(i + 1, n):
             (within if members[i] == members[j] else between).append(adj[i, j])
     return (np.mean(within) if within else np.nan) - (np.mean(between) if between else np.nan)
-
 
 print(f"{'site':<10}{'beta':>5}{'n_mod':>6}{'tilt-in-1-mod':>14}"
       f"{'tilt-vs-rain r':>15}{'modularity':>12}")

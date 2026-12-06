@@ -31,19 +31,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-import sys as _sys
-_sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
-import ccm
-import transfer_entropy as temod
-import wavelet_coherence as wtc
-import hmm_regimes as hm
-import ml_response as ml
-from common import load_panels, event_table, SITES, LO, FIG, CB, make_style, zscore, panel_letters
+from loess_multiphysics import ccm
+from loess_multiphysics import transfer_entropy as temod
+from loess_multiphysics import wavelet_coherence as wtc
+from loess_multiphysics import hmm_regimes as hm
+from loess_multiphysics import ml_response as ml
+from loess_multiphysics.common import load_panels, event_table, SITES, LO, FIG, CB, make_style, zscore, panel_letters
 
 make_style()
 T0 = time.time()
-
 
 def jfloat(x):
     if x is None:
@@ -53,7 +50,6 @@ def jfloat(x):
         return xf if np.isfinite(xf) else None
     except (TypeError, ValueError):
         return None
-
 
 def longest_finite_segment(mask):
     """(start, end) of the longest run of True in a boolean mask."""
@@ -70,7 +66,6 @@ def longest_finite_segment(mask):
         else:
             i += 1
     return best[0], best[1]
-
 
 out = {"meta": {"created": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "design": "pre-registered choices in module docstring"},

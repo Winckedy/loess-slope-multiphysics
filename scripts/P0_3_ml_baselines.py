@@ -19,8 +19,7 @@ from sklearn.metrics import (roc_auc_score, average_precision_score, brier_score
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, "src"))
-from common import SITES, load_panels, event_table  # noqa: E402
+from loess_multiphysics.common import SITES, load_panels, event_table  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "P0_3_Machine_Learning")
 SEED = 7
@@ -32,7 +31,6 @@ FEATS = {
     "M3_full":    ["sin_doy", "cos_doy", "api7", "api30", "rsum", "dur", "imax",
                    "iint", "tilt_base"],
 }
-
 
 def build_events():
     panels = load_panels()
@@ -50,7 +48,6 @@ def build_events():
                            "tilt_base"])
     return ev.reset_index(drop=True)
 
-
 def fit_predict(model_feats, train, test):
     Xtr, ytr = train[model_feats].values, train["plus"].values
     Xte = test[model_feats].values
@@ -58,7 +55,6 @@ def fit_predict(model_feats, train, test):
                                      random_state=SEED)
     clf.fit(Xtr, ytr)
     return clf.predict_proba(Xte)[:, 1]
-
 
 def metrics(y, p):
     out = dict(n=len(y), pos_rate=round(float(np.mean(y)), 3))
@@ -75,7 +71,6 @@ def metrics(y, p):
                recall=round(tp / max(tp + fn, 1), 3),
                f1=round(2 * tp / max(2 * tp + fp + fn, 1), 3))
     return out
-
 
 ev = build_events()
 print("events:", len(ev), "pos rate:", ev["plus"].mean().round(3))

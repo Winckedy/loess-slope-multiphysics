@@ -17,7 +17,7 @@ from sklearn.ensemble import GradientBoostingRegressor, GradientBoostingClassifi
 from sklearn.inspection import permutation_importance, PartialDependenceDisplay
 from sklearn.model_selection import cross_val_score
 
-from common import load_panels, event_table, SITES
+from loess_multiphysics.common import load_panels, event_table, SITES
 
 FEATURES = ["rsum", "dur", "imax", "iint", "api7", "api30", "tilt_base",
             "sin_doy", "cos_doy"]

@@ -20,12 +20,10 @@ from sklearn.metrics import roc_auc_score
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, "src"))
-from common import SITES, load_panels, event_table  # noqa: E402
+from loess_multiphysics.common import SITES, load_panels, event_table  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "P0_4_Sensitivity_Analysis")
 rng_global = np.random.default_rng(42)
-
 
 def merge_events(ev, d, gap_days):
     """Merge events whose inter-event dry gap <= gap_days."""
@@ -64,7 +62,6 @@ def merge_events(ev, d, gap_days):
                         doy=int(d.index[s0].dayofyear)))
     return pd.DataFrame(out)
 
-
 def response_label(ev, d, resp_thr_mode, sigma):
     """Baseline (R0) matches event_table: post-event peak tilt MAGNITUDE (3 d)
     minus 7-d pre-event mean magnitude; label = delta > threshold.
@@ -88,14 +85,12 @@ def response_label(ev, d, resp_thr_mode, sigma):
     ev["delta"], ev["plus"] = delta, plus
     return ev[np.array(keep, bool)].reset_index(drop=True)
 
-
 def noise_floor(d):
     """SD of the day-to-day change of tilt magnitude on rain-free days."""
     tm = d["tilt_mag"].values if "tilt_mag" in d else np.hypot(d["tiltx"], d["tilty"])
     dtm = np.diff(tm)
     dry = (d["rain"].values == 0)[1:]
     return float(np.nanstd(dtm[dry]))
-
 
 def perm_p(x, y, B=500):
     r0, p = spearmanr(x, y)
@@ -105,7 +100,6 @@ def perm_p(x, y, B=500):
         r1, _ = spearmanr(rng.permutation(x), y)
         cnt += abs(r1) >= abs(r0)
     return float(r0), (1 + cnt) / (B + 1)
-
 
 rows, ml_rows = [], []
 panels = load_panels()

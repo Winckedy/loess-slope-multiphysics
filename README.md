@@ -14,7 +14,7 @@ Reproducible analysis code for:
 
 ```
 loess-slope-multiphysics/
-├── src/                                  method library (importable modules)
+├── loess_multiphysics/                 method library (pip install -e .)
 │   ├── common.py                         IO, daily panels, event table, style
 │   ├── ccm.py                            convergent cross mapping
 │   ├── transfer_entropy.py               lagged transfer entropy
@@ -37,6 +37,8 @@ loess-slope-multiphysics/
 │   ├── run_early_warning_backcalc.py     early-warning back-calculation
 │   ├── run_french_site_profile.py        French sites: record profile
 │   ├── run_french_validation.py          French out-of-sample pipeline test
+├── pyproject.toml                       installable package metadata
+├── CITATION.cff                         citation metadata
 ├── data/                                 (git-ignored; see data/README.md)
 ├── results/                              (populated by runs)
 ├── requirements.txt
@@ -46,7 +48,7 @@ loess-slope-multiphysics/
 ## Quick start
 
 ```bash
-pip install -r requirements.txt
+pip install -e .
 # 1. obtain the data (see data/README.md) and place it under data/
 python scripts/build_daily_dataset.py        # raw -> daily panels
 python scripts/run_main_pipeline.py          # ~80 s, all quantitative claims
